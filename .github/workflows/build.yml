@@ -1,0 +1,41 @@
+name: Build Senpai
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: senpai-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: macOS build and tests
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Inspect toolchain and validate scripts
+        run: |
+          swiftc --version
+          for file in build.sh Scripts/*.sh; do bash -n "$file"; done
+      - name: Build and verify the macOS app
+        run: ./build.sh
+      - name: Test schedules, saved reminders and calendar controls
+        run: ./Scripts/test.sh
+      - name: Package the app
+        run: ./Scripts/package.sh
+      - name: Save the build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Senpai-macOS-${{ runner.arch }}-${{ github.sha }}
+          path: .build/Senpai-macOS-*.zip
+          if-no-files-found: error
+          retention-days: 14

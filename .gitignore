@@ -1,0 +1,19 @@
+# Build products and machine-local resources
+/.build/
+/Local/
+*.app/
+*.dSYM/
+*.zip
+*.dmg
+*.tiff
+# Editor state
+.idea/
+.vscode/
+.DS_Store
+# Secrets and signing
+.env
+.env.*
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile

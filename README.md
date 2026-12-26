@@ -4,6 +4,8 @@
 
 # Senpai
 
+**[Visit the Senpai website](https://raj-gupta271.github.io/Senpai/)** to try the interactive demo and download the app for free.
+
 A macOS menu bar companion for reminders that are easy to notice while you work. A character appears with your message and an optional quote. Choose **Done** to finish or **Snooze** to bring it back in ten minutes.
 
 **macOS 15+** · SwiftUI and AppKit · Local storage · No account required

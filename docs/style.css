@@ -107,3 +107,4 @@ footer{flex-wrap:wrap;justify-content:center}footer .brand{display:none}
 @media(max-width:900px){.preview{max-width:620px;grid-template-columns:1fr;gap:28px;padding:54px 0}}
 @media(max-width:450px){.moment{padding:12px;gap:6px}.moment img{width:52px;height:52px}.simulation label{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.moment img{transition:none}}
+.cta.windows{margin-top:18px;background:#5835b5}.cta.windows:hover{background:#402688}

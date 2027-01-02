@@ -3,7 +3,7 @@ const bubble = visitor.querySelector('.bubble');
 const actions = visitor.querySelector('.actions');
 const friend = document.querySelector('#friend');
 const choices = [...document.querySelectorAll('#friends button')];
-const messages = ['Time for a glass of water!', 'Stand-up starts in 5 minutes.', 'Take a little stretch break.', 'Time for a screen break!'];
+const messages = ['Design review in 5 minutes.', 'Send the project update.', 'Take a little stretch break.', 'Call home before dinner.'];
 let current = 0;
 let reset;
 function show(index) {
@@ -30,3 +30,23 @@ document.querySelector('#done').onclick = () => respond(true);
 document.querySelector('#snooze').onclick = () => respond(false);
 document.querySelector('#replay').onclick = () => show(current);
 show(0);
+
+// The preview is entirely local and never queries device or calendar APIs.
+const callButton = document.querySelector('#call');
+const priority = document.querySelector('#priority');
+let onCall = true;
+function updateDelivery() {
+  const waiting = onCall && !priority.checked;
+  priority.disabled = !onCall;
+  document.querySelector('#status').textContent = onCall ? 'On a call' : 'Call ended';
+  document.querySelector('#result').textContent = waiting ? 'Waiting until your call ends'
+    : priority.checked ? 'Delivered during the call' : 'Delivered after the call';
+  document.querySelector('.moment').classList.toggle('waiting', waiting);
+  callButton.textContent = onCall ? 'End simulated call' : 'Start simulated call';
+}
+callButton.onclick = () => {
+  onCall = !onCall;
+  updateDelivery();
+};
+priority.onchange = updateDelivery;
+updateDelivery();

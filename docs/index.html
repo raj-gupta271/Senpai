@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Senpai — A reminder companion for Mac</title>
-<meta name="description" content="A free Mac menu bar app that brings reminders to your desktop with animated companions. Set a schedule, pick a character, and keep your data on your Mac.">
-<meta property="og:title" content="Senpai — Reminders with a little personality">
-<meta property="og:description" content="Meet your new Mac reminder companion. Free for Apple silicon.">
+<title>Senpai — Personal reminders for focused work on Mac</title>
+<meta name="description" content="Set reminders for meetings, breaks and everyday tasks. An animated companion brings them to your Mac desktop. Free and private, with no account required.">
+<meta property="og:title" content="Senpai — Personal reminders for focused work on Mac">
+<meta property="og:description" content="Choose a companion, set a schedule and get a gentle nudge while you work. Try the interactive demo.">
 <meta property="og:image" content="https://raj-gupta271.github.io/Senpai/img/senpai.png">
 <meta property="og:url" content="https://raj-gupta271.github.io/Senpai/">
 <link rel="icon" href="img/senpai.png">
@@ -21,9 +21,9 @@
 <main>
 <section class="hero wrap">
 <div class="intro">
-<div class="eyebrow"><i></i> Free for macOS</div>
-<h1>A little nudge.<br><em>Right on time.</em></h1>
-<p>Meet Senpai, a friendly face in your Mac menu bar. Pick a companion to remind you to drink water, stretch, or join that meeting.</p>
+<div class="eyebrow"><i></i> Free reminder app for Mac</div>
+<h1>Personal reminders.<br><em>A little personality.</em></h1>
+<p>Deep in a project? Senpai brings your next meeting, break, or follow-up to your desktop with a character you choose. Finish it now or snooze for ten minutes.</p>
 <a class="cta" href="https://github.com/raj-gupta271/Senpai/releases/download/v0.1.0/Senpai-0.1.0-macOS-arm64.zip"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Mac</a>
 <small>v0.1.0 · 2 MB ZIP · Apple silicon · macOS 15+</small>
 <a class="help" href="#install">First time installing? Read the guide ↓</a>
@@ -32,7 +32,7 @@
 <div class="desktop">
 <div class="bar"><span class="dots" aria-hidden="true">● ● ●</span><span>Senpai</span><span class="time">9:41 AM</span></div>
 <div class="visitor">
-<div class="bubble" aria-live="polite">Time for a glass of water!</div>
+<div class="bubble" aria-live="polite">Design review in 5 minutes.</div>
 <div class="actions"><button id="snooze">Snooze</button><button id="done">Done</button></div>
 <img id="friend" src="img/Pip.png" alt="Pip" width="158" height="158">
 </div>
@@ -53,10 +53,28 @@
 <div class="eyebrow">Inside Senpai</div>
 <h2>Make reminders <em>your own.</em></h2>
 <div class="cards">
-<article><h3>Set your rhythm</h3><p>Choose a date, a few weekdays, or a repeating interval. Try the water preset for hourly reminders during the workday.</p><div class="shot"><img loading="lazy" width="410" height="558" src="img/schedule.png" alt="Senpai’s schedule editor set to remind you every hour on weekdays between 9 AM and 6 PM"></div></article>
+<article><h3>Plan your workday</h3><p>Set a one-time reminder to call a client, schedule a weekly stand-up, or take a stretch break every 45 minutes.</p><div class="shot"><img loading="lazy" width="410" height="558" src="img/schedule.png" alt="Senpai’s schedule editor set to remind you every hour on weekdays between 9 AM and 6 PM"></div></article>
 <article><h3>Choose who shows up</h3><p>Pick Pip, Kiri, Surya, Bijli, or your own photo. Add a favorite quote, set the screen position, and turn motion on or off.</p><div class="shot"><img loading="lazy" width="460" height="558" src="img/customize.png" alt="Character settings with Kiri, position, opacity and reminder quotes"></div></article>
 </div>
 <div class="privacy"><b>Private by design.</b> Your reminders, quotes, and photos stay on your Mac. No account needed.</div>
+</div>
+</section>
+<section class="wrap preview" aria-labelledby="timing">
+<div>
+<div class="eyebrow">Smart delivery · In development</div>
+<h2 id="timing">Your desktop companion that knows <em>when to interrupt.</em></h2>
+<p>A stretch reminder can wait until your call ends. A reminder to join your next meeting might need to come through. With Smart delivery, you decide which reminders can wait.</p>
+<small>Preview only. Smart delivery isn’t included in the v0.1.0 download.</small>
+</div>
+<div class="simulation">
+<div class="signal"><span id="status">On a call</span><span>Interactive preview</span></div>
+<div class="moment" aria-live="polite" aria-atomic="true">
+<img src="img/Surya.png" width="74" height="74" alt="">
+<div><b>Time for a stretch</b><p id="result">Waiting until your call ends</p></div>
+</div>
+<label><input id="priority" type="checkbox"> Always show this reminder</label>
+<button id="call" type="button">End simulated call</button>
+<small>Simulation only. This page doesn’t access your microphone, camera, or calendar.</small>
 </div>
 </section>
 <section id="install" class="wrap">

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<title>Senpai</title><link rel="stylesheet" href="style.css"><script defer src="index.js"></script>
+<body>
+<header><img src="img/senpai.png" width="46" alt=""><h1>Senpai</h1><button id="test">▷ Test</button></header>
+<details open><summary>New reminder</summary>
+<form>
+<input id="message" required maxlength="140" placeholder="What should I remind you about?" aria-label="Message">
+<label>First reminder<input type="datetime-local" required id="date"></label>
+<label>Repeat<select id="repeat"><option>Once</option><option>Daily</option><option>Weekdays</option><option>Weekly</option><option>Monthly</option><option>Interval</option></select></label>
+<label hidden id="interval">Every (minutes)<input type="number" min="1" max="525600" value="60" required id="minutes"></label>
+<button class="primary">＋ Add reminder</button>
+</form></details>
+<details><summary>Customize companion</summary>
+<section><img id="preview" width="84" height="84" alt="Companion">
+<label>Companion<select id="hero"><option>Pip</option><option>Kiri</option><option>Surya</option><option>Bijli</option><option disabled>Custom</option></select></label>
+<label>Use your own image<input type="file" accept="image/png,image/jpeg,image/webp" id="photo"></label>
+<label>Position<select id="position"><option>Center</option><option>Top left</option><option>Top right</option><option>Bottom left</option><option>Bottom right</option></select></label>
+<label>Opacity<input type="range" min="35" max="100" id="opacity"></label>
+<label><input type="checkbox" id="motion"> Animate companion</label>
+<label>Quotes, one per line<textarea maxlength="1000" id="quotes"></textarea></label>
+</section></details>
+<details open><summary id="count">Reminders</summary><section id="list"></section></details>
+<footer>Close to keep Senpai running in the system tray. Right-click the tray icon to quit.</footer>
